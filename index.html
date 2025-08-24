@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Agentic HR – LangGraph</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Inter font (clean + readable) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom theme -->
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="min-h-screen bg-grid font-sans text-slate-100">
+  <div class="max-w-6xl mx-auto p-6 space-y-8">
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <h1 class="text-3xl font-extrabold tracking-tight gradient-text">Agentic HR</h1>
+      <div class="text-sm text-slate-400">FastAPI • LangGraph • Azure OpenAI</div>
+    </header>
+
+    <!-- Upload Resume -->
+    <section class="card">
+      <h2 class="section-title">1) Upload Candidate Resume (PDF)</h2>
+      <form id="resumeForm" class="space-y-4">
+        <div class="grid md:grid-cols-2 gap-3">
+          <input type="text" name="name" placeholder="Candidate Name" class="input">
+          <input type="email" name="email" placeholder="Candidate Email" class="input">
+        </div>
+        <div class="flex items-center gap-3">
+          <input type="file" name="file" accept=".pdf" class="file-input">
+          <button class="btn" type="submit">Upload</button>
+        </div>
+      </form>
+      <div id="resumeResult" class="result"></div>
+    </section>
+
+    <!-- Create Job -->
+    <section class="card">
+      <h2 class="section-title">2) Create Job</h2>
+      <form id="jobForm" class="space-y-4">
+        <input type="text" name="title" placeholder="Job Title (e.g., Senior ML Engineer)" class="input">
+        <textarea name="description" placeholder="Paste job description..." rows="8" class="textarea"></textarea>
+        <button class="btn" type="submit">Create Job</button>
+      </form>
+      <div id="jobResult" class="result"></div>
+    </section>
+
+    <!-- Shortlist -->
+    <section class="card">
+      <h2 class="section-title">3) Shortlist Candidates</h2>
+      <form id="shortlistForm" class="flex flex-col sm:flex-row gap-3">
+        <input type="number" name="jobId" placeholder="Job ID" class="input sm:max-w-[180px]">
+        <input type="number" name="topK" placeholder="Top K (e.g., 3)" class="input sm:max-w-[180px]">
+        <button class="btn" type="submit">Shortlist</button>
+      </form>
+      <div id="shortlistResult" class="result"></div>
+    </section>
+
+    <!-- Generators -->
+    <section class="grid md:grid-cols-2 gap-6">
+      <div class="card">
+        <h2 class="section-title">Generate Job Description</h2>
+        <form id="jdForm" class="space-y-3">
+          <input name="jobTitle" class="input" placeholder="Job Title">
+          <input name="experienceLevel" class="input" placeholder="Experience Level (e.g. Senior)">
+          <input name="keySkills" class="input" placeholder="Key skills (comma separated)">
+          <textarea name="additionalRequirements" rows="5" class="textarea" placeholder="Additional Requirements (optional)"></textarea>
+          <button class="btn" type="submit">Generate</button>
+        </form>
+        <pre id="jdResult" class="code"></pre>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Generate Interview Email</h2>
+        <form id="emailForm" class="space-y-3">
+          <input name="template" class="input" placeholder="technical | cultural | standard" value="technical">
+          <input name="interviewType" class="input" placeholder="Interview Type (e.g. Technical Round)">
+          <input name="urgencyLevel" class="input" placeholder="Urgency (Urgent / High Priority / Normal)" value="High Priority">
+          <textarea name="candidateSummary" rows="4" class="textarea" placeholder="Brief candidate summary"></textarea>
+          <input name="candidateScore" type="number" step="0.1" class="input" placeholder="Score out of 10" value="8.6">
+          <button class="btn" type="submit">Generate</button>
+        </form>
+        <pre id="emailResult" class="code"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
